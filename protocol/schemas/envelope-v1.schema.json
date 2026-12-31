@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AppHandoff v1 decrypted envelope",
+  "description": "Shape-only schema. Runtime MUST enforce normative byte/depth/duplicate/base64/time/scope/authorization/number and application rules in wire specification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "transfer_id",
+    "app_id",
+    "state_id",
+    "schema_version",
+    "created_at",
+    "expires_at",
+    "source_revision",
+    "subject",
+    "delivery",
+    "state"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "transfer_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22}$"
+    },
+    "app_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
+    },
+    "state_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "created_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        }
+      ]
+    },
+    "delivery": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "portable"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "slot_id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "lan"
+            },
+            "slot_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22}$"
+            }
+          }
+        }
+      ]
+    },
+    "state": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/object"
+        },
+        {
+          "$ref": "#/$defs/array"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "value": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 262144
+        },
+        {
+          "$ref": "#/$defs/object"
+        },
+        {
+          "$ref": "#/$defs/array"
+        }
+      ]
+    },
+    "object": {
+      "type": "object",
+      "maxProperties": 4096,
+      "propertyNames": {
+        "maxLength": 256,
+        "not": {
+          "enum": [
+            "__proto__",
+            "prototype",
+            "constructor"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      }
+    },
+    "array": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/value"
+      }
+    }
+  }
+}

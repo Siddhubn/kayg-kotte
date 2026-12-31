@@ -1,0 +1,9 @@
+# Support and limitations
+
+Current local verification is on Linux with Node 24, CPython 3.12 and headless Google Chrome. Node 22, Python 3.11/3.13/3.14, Windows, macOS, Firefox, WebKit, Android Chrome and iOS Safari are release targets **not yet verified**. No stable version is published. v1 wire compatibility is tested across the two local runtimes but is subject to review before stable release.
+
+Application adapters own authorization, schema validation, CAS and an atomic durable receipt. The SDK cannot make a non-idempotent external side effect atomic. A journal reset, browser storage eviction, or clock rollback may block safe replay decisions. An unresolved pending entry needs authoritative app receipt lookup; never blindly reapply. The source remains intact. Keep old capsules only for the chosen TTL; transfer expiry does not erase a copied key and ciphertext.
+
+The v1 relay is a single in-memory instance. Restart discards slots, ACK is best-effort after local commit, and there is no NAT traversal, public hosted relay or distributed HA. Only private TLS/LAN or explicit loopback HTTP is supported. Network policy, certificate trust, CORS and Wi-Fi isolation can prevent LAN; use the encrypted portable file or short QR. Camera scanning is not implemented in the demo; QR image import and paste are available. Binary attachments and large streaming are outside v1.
+
+If crypto is unavailable, do not use plaintext fallback. If browser storage is denied, apply is unavailable. If a schema is unsupported, update the compatible app or make a fresh export. If the key is lost, recapture from the retained source. For file permissions/quota, select another destination; never overwrite a file silently. Stop the relay with Ctrl-C. Uninstalling the package does not delete app-owned data; preserve unresolved receipt records until reconciled and replay windows close.

@@ -1,0 +1,3 @@
+# Contributing
+
+Issues and pull requests should include synthetic reproduction data, the affected runtime, a regression test, and the local command/result. Keep security-sensitive details out of public issues and follow SECURITY.md. Changes to the v1 wire profile need an ADR, fixture/schema updates and JS/Python conformance. Core imports must remain inert and offline. Do not add telemetry, hosted runtime dependencies, credentials, auto-delete, or silent state mutation. Run the local checks in README before requesting review. This project is MIT licensed; contributions to first-party code and docs are under MIT.

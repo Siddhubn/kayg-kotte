@@ -14,6 +14,7 @@ test('real browser file/text preview, cancel, apply and QR image decode',async()
     await target.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
     const a=await source.newPage(),b=await target.newPage();await a.goto(url);await b.goto(url);
     await a.locator('#draft').fill('Portable browser draft');await a.locator('#save').click();
+    await a.waitForFunction(()=>document.querySelector('#status').textContent==='Local app draft saved.');
     await a.locator('#capture').click();await a.locator('#approve-export').click();
     const capsule=await a.locator('#out-capsule').inputValue();
     await a.locator('#show-key').click();const key=await a.locator('#key-output').textContent();

@@ -21,5 +21,25 @@
       "size_bytes": 18638,
       "sha256": "64947d9a53dc0fce67b134f18016404972cde5aa195e01dc5cf483836b3074e6"
     }
-  ]
+  ],
+  "subsequent_development_build": {
+    "source_commit": "eeb54cca88cc352179ed5318eb79a5ab8880a0a8",
+    "artifact_directory": "artifacts/eeb54cc",
+    "status": "local development artifacts; unpublished; review and release gates incomplete",
+    "offline_install_smoke": "passed in new isolated Node and Python environments with registry access disabled; CLI doctor and package imports passed",
+    "artifacts": [
+      {
+        "filename": "kayg-kotte-0.1.0.tgz",
+        "sha256": "6591386ab3483ac7736285b2296acef584cf77f8b69252cb397d0ed29e84de22"
+      },
+      {
+        "filename": "kayg_kotte-0.1.0-py3-none-any.whl",
+        "sha256": "e17c770d18af811acda58c2b4857b4aa6ac1112b3cc9b147d8ce754fe406abf8"
+      },
+      {
+        "filename": "kayg_kotte-0.1.0.tar.gz",
+        "sha256": "c8c7132a3a41e2a4e1f54c068f123b9a35012305c102161b08478e87fd853bb7"
+      }
+    ]
+  }
 }

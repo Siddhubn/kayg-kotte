@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-31T12:27:08.124Z",
+  "platform": "linux",
+  "release": "7.0.0-44-generic",
+  "node": "v24.15.0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "logicalCpus": 12,
+  "totalMemory": 16475701248,
+  "samples": 30,
+  "p50Ms": 124.79703000000006,
+  "p95Ms": 129.20100899999989,
+  "maxMs": 129.47411199999988,
+  "rssBytes": 236261376,
+  "coreBundleBytes": 15206,
+  "coreBundleGzipBytes": 5434
+}

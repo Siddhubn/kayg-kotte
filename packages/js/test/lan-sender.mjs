@@ -1,0 +1,11 @@
+import {webcrypto} from 'node:crypto';
+import {createHandoff} from '../dist/index.js';
+import {sendLan} from '../dist/lan.js';
+if(!globalThis.crypto)globalThis.crypto=webcrypto;
+let raw='';for await(const chunk of process.stdin)raw+=chunk;
+const input=JSON.parse(raw);
+const handoff=createHandoff({appId:'org.example.notes'});
+handoff.register({stateId:'draft',schemaVersion:1,allowedPaths:['/text','/cursor'],capture:()=>({state:input.state,revision:'1',subject:null}),current:()=>({exists:true,revision:'1',subject:null}),validate(s){if(!s||typeof s.text!=='string'||!Number.isInteger(s.cursor))throw Error('schema');},authorize:()=>true,summarize:()=>({label:'Draft',fields:['Text','Cursor']}),apply(){throw Error('source only');},lookup(){return {status:'not_applied'};}});
+const captured=await handoff.capture('draft');
+await sendLan(handoff,captured.handle,input.offer,input.base,true);
+process.stdout.write('uploaded');

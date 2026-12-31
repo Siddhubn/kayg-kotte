@@ -1,0 +1,15 @@
+import {webcrypto} from 'node:crypto';
+import {createHandoff} from '../dist/index.js';
+import {createReceiverOffer,sendLan} from '../dist/lan.js';
+if(!globalThis.crypto)globalThis.crypto=webcrypto;
+let base='';for await(const part of process.stdin)base+=part;base=base.trim();
+const box={state:{text:'TLS LAN',cursor:2},rev:'1'};
+const adapter={stateId:'draft',schemaVersion:1,allowedPaths:['/text','/cursor'],capture:()=>({state:box.state,revision:box.rev,subject:null}),current:()=>({exists:!!box.state,revision:box.rev,subject:null}),validate(s){if(!s||typeof s.text!=='string'||!Number.isInteger(s.cursor))throw Error('bad state');},authorize:()=>true,summarize:()=>({label:'Draft',fields:[]}),async apply(state,ctx){box.state=state;box.rev='1';box.receipt={status:'applied',receiptRef:ctx.transferId,revision:'1'};return box.receipt;},async lookup(){return box.receipt??{status:'not_applied'};}};
+const records=new Map();const journal={async reserve(r){const old=records.get(r.transferId);if(!old)records.set(r.transferId,r);return old??null;},async complete(id,digest,scope,receipt){records.set(id,{...records.get(id),status:'APPLIED',receiptRef:receipt.receiptRef,revision:receipt.revision});},async get(id){return records.get(id)??null;}};
+const sender=createHandoff({appId:'org.example.notes'}),receiver=createHandoff({appId:'org.example.notes',journal});
+sender.register(adapter);const target={...adapter,capture:()=>({state:null,revision:null,subject:null}),current:()=>({exists:false,revision:null,subject:null})};receiver.register(target);
+const session=await createReceiverOffer(base,60);const capture=await sender.capture('draft');await sendLan(sender,capture.handle,session.offerText(),base,true);
+const preview=await session.inspect(receiver,'draft');if(!preview)throw Error('empty');
+const committed=await session.applyAndAck(receiver,preview.handle,'create',true);
+if(committed.receipt.status!=='applied'||!committed.acknowledged)throw Error('not committed');
+process.stdout.write('TLS flow passed');

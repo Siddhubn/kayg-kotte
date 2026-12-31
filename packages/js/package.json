@@ -1,0 +1,52 @@
+{
+  "name": "kayg-kotte",
+  "version": "0.1.0",
+  "description": "Local-first encrypted application checkpoint handoff (development build)",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./qr": {
+      "types": "./dist/qr.d.ts",
+      "default": "./dist/qr.js"
+    },
+    "./lan": {
+      "types": "./dist/lan.d.ts",
+      "default": "./dist/lan.js"
+    },
+    "./relay": {
+      "types": "./dist/relay.d.ts",
+      "default": "./dist/relay.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../../scripts/chmod-cli.mjs",
+    "test": "node --test test/*.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "qrcode": "^1.5.4",
+    "jsqr": "^1.4.0"
+  },
+  "peerDependenciesMeta": {
+    "qrcode": {
+      "optional": true
+    },
+    "jsqr": {
+      "optional": true
+    }
+  },
+  "bin": {
+    "apphandoff": "./dist/cli.js"
+  }
+}

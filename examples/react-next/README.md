@@ -1,0 +1,3 @@
+# React/Next integration
+
+`DraftHandoffPanel` is a client component that registers a supplied app-owned `Adapter` only after a person enables the feature. Importing and server rendering the component does not access `window`, storage or the network. The host must implement atomic CAS and a durable receipt in its adapter; do not pass a React state setter as `apply`. The panel uses browser IndexedDB only for SDK journal metadata. The vanilla demo includes an app-owned IndexedDB adapter that can be adapted here. This is a source example, not a complete Next application or a claim that every Next version is tested.

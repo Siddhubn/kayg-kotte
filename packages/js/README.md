@@ -1,0 +1,3 @@
+# kayg-kotte JavaScript development package
+
+Local-first AppHandoff v1 checkpoint transfer. This is an incomplete `0.1.0` development build, not a stable release or published package. The core import is side-effect free. Applications must register an explicit schema adapter and supply a durable journal plus an atomic domain receipt for apply. `createIndexedDBJournal()` supplies browser journal metadata; the app still owns its domain transaction and durable receipt. Optional `/qr`, `/lan`, and Node `/relay` modules are separate imports. See the repository README and status ledger for examples, tests and release limitations.

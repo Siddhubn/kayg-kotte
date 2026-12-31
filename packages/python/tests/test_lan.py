@@ -1,3 +1,4 @@
+import json
 import pathlib
 import subprocess
 import tempfile
@@ -40,6 +41,20 @@ class LanTests(unittest.TestCase):
                 second_result=second_session.apply_and_ack(second_receiver,second_preview.handle,'create',True)
                 self.assertEqual(second_result['receipt']['status'],'applied')
                 self.assertEqual(second.capture()['state']['text'],'JS to Python LAN')
+                js_receiver=subprocess.Popen(['node',str(ROOT/'packages/js/test/lan-receiver.mjs'),address],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                try:
+                    offer=js_receiver.stdout.readline().strip()
+                    self.assertTrue(offer.startswith('aho1:'))
+                    captured=sender.capture('draft')
+                    self.assertEqual(send_lan(sender,captured.handle,offer,address,True),'uploaded')
+                    js_receiver.stdin.write('go\n');js_receiver.stdin.close()
+                    result=json.loads(js_receiver.stdout.readline())
+                    self.assertEqual(result,{'state':{'text':'Python LAN','cursor':10},'status':'applied','acknowledged':True})
+                    self.assertEqual(js_receiver.wait(timeout=15),0)
+                finally:
+                    if js_receiver.poll() is None:js_receiver.kill();js_receiver.wait()
+                    if not js_receiver.stdin.closed:js_receiver.stdin.close()
+                    js_receiver.stdout.close();js_receiver.stderr.close()
         finally:
             server.terminate()
             try:server.wait(timeout=5)

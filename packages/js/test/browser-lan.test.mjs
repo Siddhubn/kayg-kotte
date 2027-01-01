@@ -16,6 +16,7 @@ test('two isolated browser contexts complete explicit LAN handoff',async()=>{
     await aContext.route('**/*',allow);await bContext.route('**/*',allow);
     const a=await aContext.newPage(),b=await bContext.newPage();await a.goto(url);await b.goto(url);
     await a.locator('#draft').fill('Browser LAN text');await a.locator('#save').click();
+    await a.waitForFunction(()=>document.querySelector('#status').textContent==='Local app draft saved.');
     await b.locator('#relay').fill(relay.address);await b.locator('#offer-create').click();
     await b.waitForFunction(()=>document.querySelector('#offer-out').value.startsWith('aho1:'));
     const offer=await b.locator('#offer-out').inputValue();
